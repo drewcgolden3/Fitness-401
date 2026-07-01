@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness 401 — Smithfield, RI | Concept Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#101820; --lime:#c9ec4b; --orange:#ff5a36; --ink:#101820;
+    --gray:#5c6470; --line:#e7e9ec; --bg:#ffffff; --panel:#f5f6f8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;}
+  h1,h2,h3{font-family:'Archivo Black',sans-serif;line-height:1.05;text-transform:uppercase;}
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 32px;}
+  .concept-banner{background:var(--ink);color:var(--lime);text-align:center;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;padding:9px 12px;font-weight:700;}
+  header{padding:26px 0;border-bottom:3px solid var(--ink);}
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Archivo Black';font-size:1.4rem;}
+  .logo span{color:var(--orange);}
+  .nav-links{display:flex;gap:32px;font-size:0.88rem;font-weight:600;text-transform:uppercase;}
+  .nav-links a:hover{color:var(--orange);}
+  .btn{display:inline-block;background:var(--ink);color:#fff;padding:14px 30px;font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.03em;}
+  .btn:hover{background:var(--orange);}
+  .btn-lime{background:var(--lime);color:var(--ink);}
+  .btn-lime:hover{background:var(--ink);color:var(--lime);}
+
+  .hero{position:relative;padding:80px 0;background:var(--ink);color:#fff;overflow:hidden;}
+  .hero::before{content:"401";position:absolute;right:-40px;top:-60px;font-family:'Archivo Black';font-size:16rem;color:rgba(255,255,255,0.04);z-index:0;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;position:relative;z-index:1;}
+  .eyebrow{color:var(--lime);font-size:0.85rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;margin-bottom:16px;}
+  .hero h1{font-size:3.6rem;margin-bottom:20px;}
+  .hero p.lede{color:#c7ccd3;max-width:440px;margin-bottom:32px;font-size:1.05rem;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .tile{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:22px;}
+  .tile b{display:block;font-family:'Archivo Black';font-size:1.6rem;color:var(--lime);}
+  .tile span{font-size:0.8rem;color:#c7ccd3;text-transform:uppercase;letter-spacing:0.04em;}
+
+  section{padding:90px 0;}
+  .section-head{max-width:600px;margin-bottom:50px;}
+  .section-head h2{font-size:2.3rem;}
+  .section-head p{color:var(--gray);margin-top:14px;}
+
+  .classes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .class-card{background:var(--panel);border-radius:12px;padding:26px 22px;border-bottom:5px solid var(--orange);}
+  .class-card:nth-child(2){border-bottom-color:var(--lime);}
+  .class-card:nth-child(3){border-bottom-color:var(--navy);}
+  .class-card:nth-child(4){border-bottom-color:var(--orange);}
+  .class-card h3{font-size:1.05rem;margin-bottom:10px;}
+  .class-card p{color:var(--gray);font-size:0.9rem;}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;background:var(--panel);border-radius:18px;padding:56px;}
+  .split .eyebrow{margin-bottom:14px;}
+  .split h2{font-size:2.1rem;margin-bottom:16px;}
+  .split p{color:var(--gray);margin-bottom:20px;}
+  .split-visual{aspect-ratio:1/1;border-radius:14px;background:linear-gradient(135deg,var(--navy),#26333f);position:relative;display:flex;align-items:center;justify-content:center;}
+  .split-visual .badge{width:60%;aspect-ratio:1;border-radius:50%;border:3px solid var(--lime);display:flex;align-items:center;justify-content:center;font-family:'Archivo Black';color:var(--lime);text-align:center;font-size:1.1rem;padding:10px;}
+
+  .info-band{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .info-card{border:2px solid var(--ink);border-radius:12px;padding:30px;}
+  .info-card h3{font-size:1rem;margin-bottom:10px;}
+  .info-card p{color:var(--gray);font-size:0.92rem;}
+
+  .cta{background:var(--orange);color:#fff;text-align:center;padding:90px 0;}
+  .cta h2{font-size:2.6rem;margin-bottom:16px;}
+  .cta p{max-width:480px;margin:0 auto 30px;opacity:0.95;}
+  .cta .btn{background:var(--ink);}
+  .cta .btn:hover{background:#000;}
+
+  footer{padding:36px 0;border-top:1px solid var(--line);}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:0.86rem;color:var(--gray);}
+  .credit b{color:var(--orange);font-weight:700;}
+
+  @media(max-width:860px){
+    .hero-grid,.split{grid-template-columns:1fr;}
+    .hero h1{font-size:2.5rem;}
+    .classes,.info-band{grid-template-columns:repeat(2,1fr);}
+    .nav-links{display:none;}
+    .split{padding:34px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="concept-banner">Concept Design — Not the Live Fitness 401 Site — Presented by The Switchboard Company</div>
+
+<header class="wrap">
+  <nav>
+    <div class="logo">FITNESS<span>401</span></div>
+    <div class="nav-links">
+      <a href="#classes">Classes</a>
+      <a href="#training">Training</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a href="#visit" class="btn">Join Now</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Smithfield, Rhode Island</div>
+      <h1>Your Whole Community. One Gym.</h1>
+      <p class="lede">TRX, spin, bootcamp, and personal training under one roof — built to be welcoming whether you're on week one or year ten.</p>
+      <div class="hero-actions">
+        <a href="#classes" class="btn btn-lime">See Class Schedule</a>
+        <a href="#training" class="btn" style="background:transparent;border:2px solid #fff;">Meet the Trainers</a>
+      </div>
+    </div>
+    <div class="hero-tiles">
+      <div class="tile"><b>TRX</b><span>Suspension Training</span></div>
+      <div class="tile"><b>Spin</b><span>Cardio Classes</span></div>
+      <div class="tile"><b>Camp</b><span>Bootcamp Sessions</span></div>
+      <div class="tile"><b>1:1</b><span>Personal Training</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="classes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:var(--orange);font-weight:700;font-size:0.85rem;letter-spacing:0.14em;text-transform:uppercase;">Group Fitness</div>
+      <h2>Four Ways to Get After It</h2>
+      <p>Rotating class formats designed for every fitness level, led by coaches who know your name.</p>
+    </div>
+    <div class="classes">
+      <div class="class-card"><h3>TRX Suspension</h3><p>Full-body strength using bodyweight and controlled instability.</p></div>
+      <div class="class-card"><h3>Spin</h3><p>High-energy cardio rides set to music, all levels welcome.</p></div>
+      <div class="class-card"><h3>Bootcamp</h3><p>Circuit-style conditioning built for community and accountability.</p></div>
+      <div class="class-card"><h3>Personal Training</h3><p>One-on-one programming tailored to your specific goals.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="training">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow" style="color:var(--orange);font-weight:700;font-size:0.85rem;letter-spacing:0.14em;">Why Fitness 401</div>
+        <h2>A Full Gym That Still Feels Like Home</h2>
+        <p>Between the class variety and the personal training staff, Fitness 401 is built for people who want a real gym — not a big-box chain, and not an intimidating one either.</p>
+        <a href="#visit" class="btn">Start Your First Visit</a>
+      </div>
+      <div class="split-visual"><div class="badge">SMITHFIELD'S<br>COMMUNITY GYM</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:var(--orange);font-weight:700;font-size:0.85rem;letter-spacing:0.14em;">Visit Us</div>
+      <h2>Find Us in Smithfield</h2>
+    </div>
+    <div class="info-band">
+      <div class="info-card"><h3>Address</h3><p>970 Douglas Pike<br>Smithfield, RI 02917</p></div>
+      <div class="info-card"><h3>Contact</h3><p>info@fitness401.com</p></div>
+      <div class="info-card"><h3>Membership</h3><p>Class packages &amp; open-gym access available — ask about a trial visit.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Ready to Join?</h2>
+    <p>Come try a class, meet the trainers, and see why members stick around.</p>
+    <a href="mailto:info@fitness401.com" class="btn">info@fitness401.com</a>
+  </div>
+</div>
+
+<footer class="wrap">
+  <div class="foot-row">
+    <div>Fitness 401 — Smithfield, RI</div>
+    <div class="credit">Concept design by <b>The Switchboard Company</b> · switchboardcompany.com</div>
+  </div>
+</footer>
+
+</body>
+</html>
